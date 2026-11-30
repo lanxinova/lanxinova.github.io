@@ -4,30 +4,445 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1020">
-  <meta name="description" content="数智化电厂项目技术作品：业务架构、可靠联动、煤质数据血缘、能效评估与验证证据。">
-  <title>数智化电厂 · 技术作品集</title>
+  <meta name="description" content="数智化电厂技术作品集：12 个业务模块、跨服务最终一致性、并发盘点保护、同口径标煤比价、版本化规则冻结与自动化契约验证。">
+  <title>数智化电厂 · 技术作品集与交互演练台</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="./assets/style.css?v=20261103-4">
-  <link rel="stylesheet" href="./assets/power-plant.css?v=20261103-4">
+  <link rel="stylesheet" href="./assets/style.css?v=20261201-1">
+  <link rel="stylesheet" href="./assets/power-plant.css?v=20261201-1">
+  <script src="./assets/power-plant-sandbox.js?v=20261201-1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">跳转到内容</a>
-<header class="portfolio-header"><div class="portfolio-wrap portfolio-nav"><a href="./" class="portfolio-brand"><span>✳</span> 返回首页</a><nav aria-label="项目导航"><a href="#architecture">项目架构</a><a href="#cases">技术案例</a><a href="#evidence">验证与源码</a></nav><a class="nav-github" href="https://gitee.com/lanxinova/smart-power-plant" target="_blank" rel="noopener noreferrer">Gitee 国内源码 ↗</a></div></header>
+<header class="portfolio-header">
+  <div class="portfolio-wrap portfolio-nav">
+    <a href="./" class="portfolio-brand"><span>✳</span> 返回首页</a>
+    <nav aria-label="项目导航">
+      <a href="#sandbox">交互演练台</a>
+      <a href="#architecture">12 模块架构</a>
+      <a href="#cases">硬核工程案例</a>
+      <a href="#evidence">验证与源码</a>
+    </nav>
+    <a class="nav-github" href="https://gitee.com/lanxinova/smart-power-plant" target="_blank" rel="noopener noreferrer">Gitee 国内源码 ↗</a>
+  </div>
+</header>
 <main id="main">
   <section class="portfolio-hero portfolio-wrap">
-    <div class="hero-text"><div class="eyebrow"><span class="eyebrow-pulse"></span> PERSONAL PROJECT / INDUSTRIAL SOFTWARE</div><h1>数智化电厂<span>技术作品集</span></h1><p class="lead">围绕电厂燃料、设备、安全与能效业务，探索跨系统协同、数据可信与可解释分析。</p><p class="hero-note">个人软件原型 · 模拟数据 · 持续迭代</p><div class="portfolio-actions"><a class="button button-primary" href="#cases">查看技术案例 <span aria-hidden="true">↘</span></a><a class="button button-quiet" href="https://gitee.com/lanxinova/smart-power-plant" target="_blank" rel="noopener noreferrer">国内查看源码 · Gitee ↗</a><a class="button button-quiet" href="https://github.com/lanxinova/smart-power-plant" target="_blank" rel="noopener noreferrer">GitHub 主仓库 ↗</a><a class="button button-quiet" href="#source-code">10 个 GitHub 仓库 ↓</a></div><div class="stack-line"><span>Python / FastAPI</span><span>React / TypeScript</span><span>SQLAlchemy</span><span>PostgreSQL / SQLite</span></div></div>
-    <div class="hero-system" aria-label="项目覆盖的业务领域示意"><div class="system-top"><span>PLANT / OVERVIEW</span><span class="live-dot">● PROTOTYPE</span></div><div class="system-core"><div class="system-orbit orbit-a"></div><div class="system-orbit orbit-b"></div><div class="system-center"><small>SMART</small><strong>PLANT</strong><small>DATA &amp; WORKFLOW</small></div><span class="system-chip chip-fuel">燃料与煤场</span><span class="system-chip chip-equip">设备与点检</span><span class="system-chip chip-safe">安全与隐患</span><span class="system-chip chip-energy">运行与能效</span></div><div class="system-bottom"><span>业务记录</span><span>→</span><span>流程联动</span><span>→</span><span>分析辅助</span></div></div>
+    <div class="hero-text">
+      <div class="eyebrow"><span class="eyebrow-pulse"></span> INDUSTRIAL SOFTWARE / SYSTEM RELIABILITY &amp; DATA LINEAGE</div>
+      <h1>数智化电厂<span>工程作品集</span></h1>
+      <p class="lead">结合电厂一线运行视角与后端工程实践，围绕燃料供应链、煤场配煤比价、设备点检、安全环保与化学监督，重点攻克弱网重传幂等、并发账实守恒、工业数据口径血缘与可解释分析降级。</p>
+      <p class="hero-note">个人软件原型 · 模拟场景与合成数据 · PostgreSQL 并发与跨进程契约回归</p>
+      <div class="portfolio-actions">
+        <a class="button button-primary" href="#sandbox">体验交互式故障演练台 <span aria-hidden="true">↘</span></a>
+        <a class="button button-quiet" href="#cases">5 个核心源码案例 ↓</a>
+        <a class="button button-quiet" href="https://gitee.com/lanxinova/smart-power-plant" target="_blank" rel="noopener noreferrer">国内查看源码 · Gitee ↗</a>
+        <a class="button button-quiet" href="https://github.com/lanxinova/smart-power-plant" target="_blank" rel="noopener noreferrer">GitHub 总览主仓 ↗</a>
+      </div>
+      <div class="stack-line">
+        <span>Python / FastAPI</span>
+        <span>SQLAlchemy / Decimal</span>
+        <span>PostgreSQL 16 / SQLite</span>
+        <span>React / TypeScript</span>
+        <span>Transactional Outbox</span>
+        <span>GitHub Actions CI</span>
+      </div>
+    </div>
+    <div class="hero-system" aria-label="项目覆盖的业务领域示意">
+      <div class="system-top"><span>PLANT / ARCHITECTURE</span><span class="live-dot">● 12 MODULES</span></div>
+      <div class="system-core">
+        <div class="system-orbit orbit-a"></div>
+        <div class="system-orbit orbit-b"></div>
+        <div class="system-center"><small>SMART</small><strong>PLANT</strong><small>CONTRACT &amp; AUDIT</small></div>
+        <span class="system-chip chip-fuel">燃料 · 煤场 · 标煤比价</span>
+        <span class="system-chip chip-equip">点检 · 条款快照 · 备件</span>
+        <span class="system-chip chip-safe">安全收据 · 化学监督</span>
+        <span class="system-chip chip-energy">燃煤能效 · 燃机 · 环保</span>
+      </div>
+      <div class="system-bottom"><span>口径强校验</span><span>→</span><span>跨库可靠流转</span><span>→</span><span>可解释辅助决策</span></div>
+    </div>
   </section>
-  <div class="portfolio-wrap proof-strip"><div><strong>10</strong><span>业务代码仓库</span></div><div><strong>2</strong><span>重点跨系统链路</span></div><div><strong>1</strong><span>统一进度与证据入口</span></div><p>数字体现项目范围，<br>具体验证以各固定版本为准。</p></div>
-  <section id="architecture" class="portfolio-section portfolio-wrap"><div class="section-title"><div><span class="section-number">01 / ARCHITECTURE</span><h2>业务如何组织<span class="punctuation">？</span></h2></div><p>以业务模块为边界，逐步建立可追溯的数据和协作流程。</p></div><div class="architecture-grid"><article class="architecture-card"><span>01 / FUEL</span><h3>燃料供应链</h3><p>采购、运输、煤质与煤场分别记录业务数据；煤质结果可显式进入能效情景预览。</p><div>采购 → 运输 → 化验 → 煤场</div></article><article class="architecture-card"><span>02 / OPERATIONS</span><h3>设备与安全</h3><p>点检、缺陷、隐患与整改组成业务链路，重点处理重试、内容冲突和进度追踪。</p><div>点检 → 缺陷 → 隐患 → 整改</div></article><article class="architecture-card"><span>03 / ANALYSIS</span><h3>运行与分析</h3><p>围绕机组工况、煤质和能效计算构建情景预览，并保留模型评估与降级逻辑。</p><div>工况 + 煤质 → 计算 → 预览</div></article></div><div class="architecture-base"><span>共同基础</span><p>身份与权限 · 输入校验 · 本地事务 · 数据来源 · 自动化测试 · 版本化进度</p></div><p class="scope-note">图示为业务关系概览；模块之间仅部分链路已实现并验证，当前不表示全厂统一平台已集成。</p>
-  <div class="repo-directory" id="source-code"><div><span class="section-number">MODULE DIRECTORY</span><h3>10 个业务代码仓库</h3><p>按业务查看实现；各仓库为独立软件模块。目前已提供 <a href="https://gitee.com/lanxinova/smart-power-plant" target="_blank" rel="noopener noreferrer">Gitee 国内项目总览 ↗</a>；下方子仓库及历史 PR 链接仍指向 GitHub，待对应镜像完成后再补充国内入口。</p></div><div class="repo-groups"><div><span>燃料与煤场</span><p><a href="https://github.com/lanxinova/fuel-procurement">燃料采购 ↗</a><a href="https://github.com/lanxinova/coal-transport-monitor">煤炭运输 ↗</a><a href="https://github.com/lanxinova/coal-quality-monitor">煤质检验 ↗</a><a href="https://github.com/lanxinova/coal-yard-management">煤场管理 ↗</a></p></div><div><span>设备与安全</span><p><a href="https://github.com/lanxinova/equipment-inspection">设备点检 ↗</a><a href="https://github.com/lanxinova/plant-safety">安全管理 ↗</a></p></div><div><span>运行、环保与燃气</span><p><a href="https://github.com/lanxinova/coal-unit-efficiency">燃煤能效 ↗</a><a href="https://github.com/lanxinova/emission-monitoring">排放监测 ↗</a><a href="https://github.com/lanxinova/gas-fuel-metering">燃气计量 ↗</a><a href="https://github.com/lanxinova/gas-turbine-performance">燃机性能 ↗</a></p></div></div></div></section>
-  <section id="cases" class="portfolio-section portfolio-wrap"><div class="section-title"><div><span class="section-number">02 / ENGINEERING CASES</span><h2>技术细节<span class="punctuation">。</span></h2></div><p>围绕具体问题说明实现思路、验证方式与适用边界。</p></div>
-    <article class="case-card"><div class="case-heading"><span class="case-no">01</span><div><p>RELIABLE WORKFLOW</p><h3>设备缺陷如何可靠流转到安全隐患？</h3></div><span class="case-tag">设备 → 安全</span></div><div class="github-sources" aria-label="设备与安全对应的 GitHub 仓库"><strong>对应 GitHub 仓库</strong><a href="https://github.com/lanxinova/equipment-inspection" target="_blank" rel="noopener noreferrer">设备点检仓库 ↗</a><a href="https://github.com/lanxinova/plant-safety" target="_blank" rel="noopener noreferrer">安全管理仓库 ↗</a><a href="https://github.com/lanxinova/equipment-inspection/blob/2312540c6d4c85ac0b921100937476067f87a506/backend/app/models/safety_outbox.py" target="_blank" rel="noopener noreferrer">Outbox 源码 ↗</a><a href="https://github.com/lanxinova/plant-safety/blob/6f12503f00fdd485a55e737f17d08e8ff8b833f0/backend/app/api/integration.py" target="_blank" rel="noopener noreferrer">接收接口源码 ↗</a></div><div class="case-body"><div class="case-copy"><h4>问题</h4><p>设备端发送缺陷后，如果安全端已保存、但回执丢失，简单重试可能重复创建隐患；直接依赖一次网络请求也可能造成漏传。</p><h4>实现</h4><p>设备端采用事务性 Outbox（待发消息表）：将业务变更与待发送消息放在同一事务，保存不可变消息快照；安全端将接收收据与隐患记录原子保存。接收端以身份键防重；相同内容重试返回已有结果，不同内容返回 HTTP 409 冲突。发送端校验回执身份后再标记成功。</p><h4>验证</h4><p>使用两个独立应用和数据库，通过 HTTP 代理故意丢弃首次回执；重启发送进程并改变源数据后，重试仍使用原消息，结果只有一条隐患和收据。</p><div class="case-boundary">边界：传输允许重复；不声称跨数据库“恰好一次”，也不代表现场部署验证。</div><div class="case-links"><a href="https://github.com/lanxinova/equipment-inspection/pull/15" target="_blank" rel="noopener noreferrer">设备端 PR ↗</a><a href="https://github.com/lanxinova/plant-safety/pull/4" target="_blank" rel="noopener noreferrer">安全端 PR ↗</a><a href="https://github.com/lanxinova/smart-power-plant/blob/main/progress/evidence/2026-10-14-procurement-safety.md" target="_blank" rel="noopener noreferrer">验证证据 ↗</a></div></div><div class="case-visual"><div class="flow-title">MESSAGE DELIVERY</div><div class="flow-step"><b>01</b><span>设备业务 + 待发消息</span><small>同一事务</small></div><div class="flow-arrow">↓ 发送 / 可重试</div><div class="flow-step"><b>02</b><span>安全隐患 + 接收收据</span><small>同一事务</small></div><div class="flow-arrow">↓ 回执身份校验</div><div class="flow-step"><b>03</b><span>确认成功或保留待重试</span><small>冲突可见</small></div></div></div></article>
-    <article class="case-card"><div class="case-heading"><span class="case-no">02</span><div><p>DATA LINEAGE</p><h3>煤质数据如何进入能效分析？</h3></div><span class="case-tag">煤质 → 能效</span></div><div class="github-sources" aria-label="煤质与能效对应的 GitHub 仓库"><strong>对应 GitHub 仓库</strong><a href="https://github.com/lanxinova/coal-quality-monitor" target="_blank" rel="noopener noreferrer">煤质检验仓库 ↗</a><a href="https://github.com/lanxinova/coal-unit-efficiency" target="_blank" rel="noopener noreferrer">燃煤能效仓库 ↗</a><a href="https://github.com/lanxinova/coal-unit-efficiency/blob/a214bfddd79236f4bd9930899344c7b08e0b0db2/backend/app/services/coal_quality_adapter.py" target="_blank" rel="noopener noreferrer">煤质适配源码 ↗</a><a href="https://github.com/lanxinova/coal-unit-efficiency/blob/a214bfddd79236f4bd9930899344c7b08e0b0db2/backend/app/services/coal_time_evidence.py" target="_blank" rel="noopener noreferrer">时间依据源码 ↗</a></div><div class="case-body"><div class="case-copy"><h4>问题</h4><p>热值数字必须同时说明单位、基准、来源和时间。煤批显示名称相同，也不能直接认定为同一实体。</p><h4>实现</h4><p>煤质端导出来源实例、批次、化验和带时区的测量数据；能效端保存测量与操作者提交的时间依据，通过明确选择的情景关联 ID 预览。校验来源、时间和基准，使用 UUID 请求标识实现幂等与冲突保护，并以 SHA-256 标识接收内容版本。</p><h4>验证</h4><p>双应用契约使用合成化验记录，验证 4000 kcal/kg 按 4.1868 换算得到 16747.2 kJ/kg，同时检查错误来源与时间声明被拒绝，预览不写入运行快照。</p><div class="case-boundary">边界：时间依据是操作者声明；情景关联和煤场账面出场均不证明真实入炉。</div><div class="case-links"><a href="https://github.com/lanxinova/coal-quality-monitor/pull/7" target="_blank" rel="noopener noreferrer">煤质契约 PR ↗</a><a href="https://github.com/lanxinova/coal-unit-efficiency/pull/7" target="_blank" rel="noopener noreferrer">能效端 PR ↗</a><a href="https://github.com/lanxinova/smart-power-plant/blob/main/progress/logs/2026-10-29-PP-057-time-evidence.md" target="_blank" rel="noopener noreferrer">验证记录 ↗</a></div></div><div class="case-visual teal"><div class="flow-title">ONE SYNTHETIC EXAMPLE</div><div class="formula"><span>Qnet, ar</span><strong>4000</strong><small>kcal/kg</small></div><div class="formula-arrow">× 4.1868 ↓</div><div class="formula"><span>coal LHV</span><strong>16747.2</strong><small>kJ/kg</small></div><p>单位换算与煤质基准转换是不同问题；缺少必要条件时不猜测基准。</p></div></div></article>
-    <article class="case-card compact-case"><div class="case-heading"><span class="case-no">03</span><div><p>INVENTORY &amp; QUALITY</p><h3>库存和数字输入如何避免明显错误？</h3></div><span class="case-tag">数量与一致性</span></div><div class="github-sources" aria-label="库存对应的 GitHub 仓库"><strong>对应 GitHub 仓库</strong><a href="https://github.com/lanxinova/coal-yard-management" target="_blank" rel="noopener noreferrer">煤场管理仓库 ↗</a><a href="https://github.com/lanxinova/equipment-inspection" target="_blank" rel="noopener noreferrer">设备采购仓库 ↗</a><a href="https://github.com/lanxinova/coal-yard-management/blob/551a0b8b3255ea03c0d65f79ab7af592473e1854/backend/app/api/stock_out.py" target="_blank" rel="noopener noreferrer">FIFO 出场源码 ↗</a><a href="https://github.com/lanxinova/coal-yard-management/blob/551a0b8b3255ea03c0d65f79ab7af592473e1854/backend/app/schemas/quantity.py" target="_blank" rel="noopener noreferrer">数量校验源码 ↗</a></div><div class="case-copy"><p>设备采购侧使用 Decimal 管理数量与金额，校验容量和超量收货；煤场出入场统一限制有限数量与千分吨精度，FIFO 扣减使用十进制计算。煤场已可导出经校验的账面出场依据，并显式说明其只能反映当前数据库状态。</p><p><strong>验证：</strong>煤场数量改动在 SQLite 完整回归 53 项通过，隔离 PostgreSQL 相关回归 51 项通过。设备采购及联动批次的完整设备后端回归 608 项通过；这些数字来自各自固定版本与不同测试范围，不能直接相加。</p><div class="case-boundary">边界：煤场盘点调差和跨入口并发保护仍待完善；账面扣减不等于物理煤流。</div><div class="case-links"><a href="https://github.com/lanxinova/coal-yard-management/pull/3" target="_blank" rel="noopener noreferrer">煤场数量 PR ↗</a><a href="https://github.com/lanxinova/coal-yard-management/pull/2" target="_blank" rel="noopener noreferrer">账面依据 PR ↗</a><a href="https://github.com/lanxinova/smart-power-plant/blob/main/progress/logs/2026-10-29-PP-058-059-yard.md" target="_blank" rel="noopener noreferrer">煤场验证记录 ↗</a></div></div></article>
-    <article class="case-card compact-case"><div class="case-heading"><span class="case-no">04</span><div><p>MODEL EVALUATION</p><h3>模型结果如何避免被误读？</h3></div><span class="case-tag">能效分析</span></div><div class="github-sources" aria-label="能效分析对应的 GitHub 仓库"><strong>对应 GitHub 仓库</strong><a href="https://github.com/lanxinova/coal-unit-efficiency" target="_blank" rel="noopener noreferrer">燃煤能效仓库 ↗</a><a href="https://github.com/lanxinova/coal-unit-efficiency/blob/a214bfddd79236f4bd9930899344c7b08e0b0db2/backend/app/algorithms/combustion_optimizer.py" target="_blank" rel="noopener noreferrer">模型评估源码 ↗</a><a href="https://github.com/lanxinova/coal-unit-efficiency/tree/a214bfddd79236f4bd9930899344c7b08e0b0db2/backend/tests" target="_blank" rel="noopener noreferrer">后端测试代码 ↗</a></div><div class="case-copy"><p>能效原型按时间顺序以前 80% 数据训练、后 20% 验证，比较训练集均值基线。原型策略要求至少 24 个有效样本、验证集平均绝对误差 MAE 不超过 5 g/kWh，且相对基线改善超过 10%；未满足条件或输入超出支持范围时采用规则降级。保留输入和评估依据，便于回看结果。</p><div class="case-boundary">这些阈值是项目原型策略，并非行业验收标准。当前推荐氧量使用负荷经验公式，回归主要用于收益估算；预测评分不等于经过校准的故障概率，也不能证明实际节煤收益。</div><div class="case-links"><a href="https://github.com/lanxinova/coal-unit-efficiency/blob/a214bfddd79236f4bd9930899344c7b08e0b0db2/backend/app/algorithms/combustion_optimizer.py" target="_blank" rel="noopener noreferrer">算法源码 ↗</a><a href="https://github.com/lanxinova/smart-power-plant/blob/main/progress/docs/INTERVIEW-CARDS-20261014.md" target="_blank" rel="noopener noreferrer">技术讲解与边界 ↗</a></div></div></article>
+
+  <div class="portfolio-wrap proof-strip">
+    <div><strong>12</strong><span>业务模块（10 独立仓 + 2 化学/制水专项）</span></div>
+    <div><strong>4</strong><span>条跨服务与版本冻结契约链路</span></div>
+    <div><strong>PG16</strong><span>真实并发交错与双进程故障回归</span></div>
+    <p>所有结论均锚定具体 Git 提交、自动化用例与明确边界；<br>不把模拟数据宣称为现场投运收益。</p>
+  </div>
+
+  <!-- 01 交互式工程故障与口径演练台 -->
+  <section id="sandbox" class="portfolio-section portfolio-wrap">
+    <div class="section-title">
+      <div>
+        <span class="section-number">01 / INTERACTIVE ENGINEERING LAB</span>
+        <h2>点按复现：我是怎么防脏数据与烂账的<span class="punctuation">？</span></h2>
+      </div>
+      <p>无需拉起后端服务器，直接在浏览器点按推演仓库中已合并源码的核心防御机制，并一键跳转对应实现与测试。</p>
+    </div>
+
+    <div class="sandbox-shell">
+      <div class="sandbox-tabs" role="tablist" aria-label="工程演练场景切换">
+        <button type="button" class="sandbox-tab is-active" role="tab" aria-selected="true" data-sandbox-tab="outbox">01 · 弱网丢回执与 Outbox 幂等</button>
+        <button type="button" class="sandbox-tab" role="tab" aria-selected="false" data-sandbox-tab="yard">02 · 盘点期间并发出入库 409</button>
+        <button type="button" class="sandbox-tab" role="tab" aria-selected="false" data-sandbox-tab="blend">03 · 配煤“原煤吨价假象”算账</button>
+        <button type="button" class="sandbox-tab" role="tab" aria-selected="false" data-sandbox-tab="chem">04 · 采样日期规则版本冻结</button>
+      </div>
+
+      <!-- Panel 1: Outbox -->
+      <div class="sandbox-panel" data-sandbox-panel="outbox">
+        <p class="sandbox-desc">
+          <strong>电厂现场痛点：</strong>巡检手机在汽机房零米弱网提交重大缺陷，安全系统实际已落库但网络响应丢失。若客户端简单重试，会重复生成多张隐患单；若不重试则会漏报重大隐患。
+        </p>
+        <div class="sandbox-controls">
+          <button type="button" class="sb-btn" data-outbox-act="drop-ack">① 模拟首次投递后网络丢弃 ACK</button>
+          <button type="button" class="sb-btn" data-outbox-act="retry-ok">② 发送端重放原 Outbox 消息（幂等恢复）</button>
+          <button type="button" class="sb-btn sb-btn-danger" data-outbox-act="conflict-409">③ 模拟同单号篡改内容投递（409 拦截）</button>
+          <button type="button" class="sb-btn sb-btn-danger" data-outbox-act="naive-dup">④ 对比反例：无收据直接裸调重试</button>
+          <button type="button" class="sb-btn sb-btn-muted" data-outbox-act="reset">重置</button>
+        </div>
+        <div id="sb-outbox-view" aria-live="polite"></div>
+        <div class="sb-source-bar">
+          <span>对应真实源码与双进程验证：</span>
+          <a href="https://github.com/lanxinova/equipment-inspection/blob/2312540c6d4c85ac0b921100937476067f87a506/backend/app/models/safety_outbox.py" target="_blank" rel="noopener noreferrer">发送端 Outbox 模型 ↗</a>
+          <a href="https://github.com/lanxinova/plant-safety/blob/6f12503f00fdd485a55e737f17d08e8ff8b833f0/backend/app/api/integration.py" target="_blank" rel="noopener noreferrer">接收端原子收据接口 ↗</a>
+          <a href="https://github.com/lanxinova/smart-power-plant/blob/main/progress/evidence/2026-10-14-procurement-safety.md" target="_blank" rel="noopener noreferrer">双应用丢 ACK 恢复证据 ↗</a>
+        </div>
+      </div>
+
+      <!-- Panel 2: Stocktake Concurrency -->
+      <div class="sandbox-panel" data-sandbox-panel="yard" hidden>
+        <p class="sandbox-desc">
+          <strong>电厂现场痛点：</strong>煤场操作员抄完盘点表等待主管审批期间，现场输煤皮带又拉走了 12.500 吨煤。如果旧盘点单直接审批生效覆盖库存，这 12.500 吨出场煤就会从账上凭空蒸发。
+        </p>
+        <div class="sandbox-controls">
+          <button type="button" class="sb-btn" data-yard-act="open-sheet">① 创建盘点单（绑定快照 100.000t）</button>
+          <button type="button" class="sb-btn sb-btn-danger" data-yard-act="concurrent-out">② 审批前发生并发出场 -12.500t</button>
+          <button type="button" class="sb-btn sb-btn-danger" data-yard-act="approve-stale">③ 尝试审批刚才的旧盘点单（触发 409）</button>
+          <button type="button" class="sb-btn" data-yard-act="recount-ok">④ 按最新快照重盘调差（千分吨守恒）</button>
+          <button type="button" class="sb-btn sb-btn-muted" data-yard-act="reset">重置</button>
+        </div>
+        <div id="sb-yard-view" aria-live="polite"></div>
+        <div class="sb-source-bar">
+          <span>对应真实源码与 PostgreSQL 并发测试：</span>
+          <a href="https://github.com/lanxinova/coal-yard-management/blob/117f862b68d85ecae97fc2040f93f25d3edc679a/backend/app/api/stocktake.py" target="_blank" rel="noopener noreferrer">盘点失效保护源码 ↗</a>
+          <a href="https://github.com/lanxinova/coal-yard-management/blob/117f862b68d85ecae97fc2040f93f25d3edc679a/backend/tests/test_yard_quantity.py" target="_blank" rel="noopener noreferrer">并发与千分吨守恒测试 ↗</a>
+          <a href="https://github.com/lanxinova/coal-yard-management/pull/5" target="_blank" rel="noopener noreferrer">煤场 PR #5 ↗</a>
+        </div>
+      </div>
+
+      <!-- Panel 3: Blend Standard Coal Cost -->
+      <div class="sandbox-panel" data-sandbox-panel="blend" hidden>
+        <p class="sandbox-desc">
+          <strong>电厂经营痛点：</strong>买煤和配煤绝不能只比“原煤每吨多少钱”。拖动下方滑块，观察掺烧看似便宜 ¥140/t 的 4000 大卡低卡煤时，为什么折算 <strong>7000 kcal/kg 标准煤单价（元/tce）</strong> 反而更贵！
+        </p>
+        <div class="sb-sliders">
+          <label>
+            <span>方案 B 低卡煤（4000 kcal/kg）掺烧比例：<strong id="sb-blend-ratio-val">50%</strong></span>
+            <input id="sb-blend-ratio" type="range" min="0" max="100" step="10" value="50">
+          </label>
+          <label>
+            <span>低卡煤同口径到厂含税单价（高卡煤固定 ¥660/t）：<strong id="sb-low-price-val">¥520/t</strong></span>
+            <input id="sb-low-price" type="range" min="420" max="600" step="10" value="520">
+          </label>
+        </div>
+        <div id="sb-blend-view" aria-live="polite"></div>
+        <div class="sb-source-bar">
+          <span>对应真实源码与三仓契约测试：</span>
+          <a href="https://github.com/lanxinova/coal-yard-management/blob/117f862b68d85ecae97fc2040f93f25d3edc679a/backend/app/services/blend_cost.py" target="_blank" rel="noopener noreferrer">标煤单价与订单核验源码 ↗</a>
+          <a href="https://github.com/lanxinova/coal-yard-management/blob/117f862b68d85ecae97fc2040f93f25d3edc679a/backend/app/api/blend.py" target="_blank" rel="noopener noreferrer">单次快照配煤接口 ↗</a>
+          <a href="https://github.com/lanxinova/coal-yard-management/pull/8" target="_blank" rel="noopener noreferrer">煤场 PR #8 ↗</a>
+        </div>
+      </div>
+
+      <!-- Panel 4: Chemistry Rule Version Freeze -->
+      <div class="sandbox-panel" data-sandbox-panel="chem" hidden>
+        <p class="sandbox-desc">
+          <strong>电厂监督痛点：</strong>技术监督标准修订后，决不能用新标准回溯推翻半年前已归档的合格水汽台账；且多人并发审批异常单时必须防止越权与状态覆盖。
+        </p>
+        <div class="sandbox-controls">
+          <button type="button" class="sb-btn is-active" data-chem-act="old-sample">① 2026-06 历史水样（冻结 v1 旧规）</button>
+          <button type="button" class="sb-btn" data-chem-act="new-sample">② 2026-11 同读数水样（匹配 v2 新规预警）</button>
+          <button type="button" class="sb-btn sb-btn-danger" data-chem-act="rev-conflict">③ 模拟异常单旧 revision 并发抢占审批</button>
+        </div>
+        <div id="sb-chem-view" aria-live="polite"></div>
+        <div class="sb-source-bar">
+          <span>对应真实源码与验收记录：</span>
+          <a href="https://github.com/lanxinova/smart-power-plant/blob/bcb758471256669b5d808b11250a06c67ba6c6db/projects/chemistry-supervision/backend/main.py" target="_blank" rel="noopener noreferrer">化学监督规则与事务审计源码 ↗</a>
+          <a href="https://github.com/lanxinova/smart-power-plant/blob/bcb758471256669b5d808b11250a06c67ba6c6db/projects/chemistry-supervision/backend/test_chemistry.py" target="_blank" rel="noopener noreferrer">回归与竞争测试 ↗</a>
+          <a href="https://github.com/lanxinova/smart-power-plant/blob/main/progress/logs/2026-11-30-PP-122-chemistry.md" target="_blank" rel="noopener noreferrer">PP-122 验收证据 ↗</a>
+        </div>
+      </div>
+    </div>
   </section>
-  <section id="evidence" class="portfolio-section portfolio-wrap"><div class="section-title"><div><span class="section-number">03 / EVIDENCE &amp; NEXT</span><h2>代码、验证与下一步<span class="punctuation">。</span></h2></div><p>沿着代码和测试继续追问，也明确哪些能力仍在规划中。</p></div><div class="evidence-grid"><article><span class="evidence-number">01</span><h3>项目代码与接续记录</h3><p>从总览进入业务仓库、当前任务和历史交付证据；版本化记录用于后续工作接续。</p><a href="https://github.com/lanxinova/smart-power-plant/tree/main/progress" target="_blank" rel="noopener noreferrer">查看项目进度 ↗</a></article><article><span class="evidence-number">02</span><h3>自动化测试</h3><p>在固定提交范围内运行 API、数据库和跨系统回归；测试结论对应具体代码和环境。</p><a href="https://github.com/lanxinova/smart-power-plant/blob/main/progress/RELEASES.json" target="_blank" rel="noopener noreferrer">查看发布索引 ↗</a></article><article><span class="evidence-number">03</span><h3>后续能力</h3><p>继续推进煤场盘点与并发保护、真实消耗身份语义，以及配煤约束和决策场景设计。</p><a href="https://github.com/lanxinova/smart-power-plant/blob/main/progress/TASKS.md" target="_blank" rel="noopener noreferrer">查看任务台账 ↗</a></article></div><div class="final-note"><span>项目定位</span><p>这是基于模拟数据持续迭代的软件原型。尚未证明现场 DCS/SIS 接入、全厂联合验收或实测经济收益；联合优化、知识助手与国产环境适配属于后续探索。</p></div></section>
+
+  <!-- 02 架构与 12 模块目录 -->
+  <section id="architecture" class="portfolio-section portfolio-wrap">
+    <div class="section-title">
+      <div>
+        <span class="section-number">02 / ARCHITECTURE &amp; 12 MODULES</span>
+        <h2>全厂业务如何解耦与协同<span class="punctuation">？</span></h2>
+      </div>
+      <p>各子系统独立建库、独立部署测试，跨系统交互一律通过显式契约、来源实例身份与幂等收据衔接。</p>
+    </div>
+
+    <div class="architecture-grid">
+      <article class="architecture-card">
+        <span>01 / FUEL &amp; BLENDING</span>
+        <h3>燃料供应与配煤比价链</h3>
+        <p>覆盖采购合同订单、运煤亏吨铅封监控、港口/入厂化验比对及煤场 FIFO 库存；打通采购单价与入厂化验（干基硫折收到基硫），同快照比较配煤热值、环保硫分与 7000 大卡标煤单价。</p>
+        <div>燃料采购 → 运输监控 → 煤质化验 → 煤场配煤比价</div>
+      </article>
+      <article class="architecture-card">
+        <span>02 / EQUIPMENT, SAFETY &amp; CHEM</span>
+        <h3>设备点检、安全与化学闭环</h3>
+        <p>点检任务生成时冻结版本化规程条款快照；重大缺陷通过不可变 Outbox 投递安全隐患并核验原子收据；化学监督按采样 UTC 日期冻结标准版本，串联脱硫废水化验与制水水量平衡。</p>
+        <div>规程条款 → 设备点检 → 安全隐患 · 化学与制水监督</div>
+      </article>
+      <article class="architecture-card">
+        <span>03 / EFFICIENCY &amp; GAS</span>
+        <h3>燃煤能效、燃机与环保监测</h3>
+        <p>燃煤能效保存带操作者时区依据的煤质测量血缘，按时间顺序 80/20 留出评估并在不达基线时自动降级；配套烟气排放与脱硫化验台账、燃气 GC 计量对账及燃机 ISO 工况修正。</p>
+        <div>煤质血缘 → 反平衡耗差/降级 · 燃气对账 → 燃机性能</div>
+      </article>
+    </div>
+
+    <div class="architecture-base">
+      <span>统一工程底座</span>
+      <p>角色权限隔离 · 有限数与 Decimal 精度强校验 · 状态机与乐观锁/行锁 · 不可变审计与来源血缘 · SQLite + PostgreSQL CI 回归</p>
+    </div>
+    <p class="scope-note">架构说明：10 个独立业务仓与主仓内 2 个化学/制水子项目均已具备可独立运行的源码与自动化测试；跨仓链路按已发布契约逐条验收，不冒充全厂生产网统一投运。</p>
+
+    <div class="repo-directory" id="source-code">
+      <div>
+        <span class="section-number">MODULE DIRECTORY</span>
+        <h3>12 个业务模块源码直达</h3>
+        <p>主仓提供 <a href="https://gitee.com/lanxinova/smart-power-plant" target="_blank" rel="noopener noreferrer">Gitee 国内镜像总览 ↗</a> 与 <a href="https://github.com/lanxinova/smart-power-plant" target="_blank" rel="noopener noreferrer">GitHub 主仓 ↗</a>；点击右侧任一模块可直接检阅源码、数据库模型与 GitHub Actions 记录。</p>
+      </div>
+      <div class="repo-groups">
+        <div>
+          <span>燃料与煤场</span>
+          <p>
+            <a href="https://github.com/lanxinova/fuel-procurement" target="_blank" rel="noopener noreferrer">燃料采购 ↗</a>
+            <a href="https://github.com/lanxinova/coal-transport-monitor" target="_blank" rel="noopener noreferrer">煤炭运输 ↗</a>
+            <a href="https://github.com/lanxinova/coal-quality-monitor" target="_blank" rel="noopener noreferrer">煤质化验 ↗</a>
+            <a href="https://github.com/lanxinova/coal-yard-management" target="_blank" rel="noopener noreferrer">煤场与配煤 ↗</a>
+          </p>
+        </div>
+        <div>
+          <span>设备与安全</span>
+          <p>
+            <a href="https://github.com/lanxinova/equipment-inspection" target="_blank" rel="noopener noreferrer">设备点检 ↗</a>
+            <a href="https://github.com/lanxinova/plant-safety" target="_blank" rel="noopener noreferrer">安全与危化品 ↗</a>
+            <a href="https://github.com/lanxinova/askdoc" target="_blank" rel="noopener noreferrer">规程条款参考 ↗</a>
+          </p>
+        </div>
+        <div>
+          <span>化学与环保</span>
+          <p>
+            <a href="https://github.com/lanxinova/smart-power-plant/tree/main/projects/chemistry-supervision" target="_blank" rel="noopener noreferrer">化学监督工作台 ↗</a>
+            <a href="https://github.com/lanxinova/smart-power-plant/tree/main/projects/water-treatment-management" target="_blank" rel="noopener noreferrer">制水离线分析 ↗</a>
+            <a href="https://github.com/lanxinova/emission-monitoring" target="_blank" rel="noopener noreferrer">排放与废水化验 ↗</a>
+          </p>
+        </div>
+        <div>
+          <span>能效与燃机</span>
+          <p>
+            <a href="https://github.com/lanxinova/coal-unit-efficiency" target="_blank" rel="noopener noreferrer">燃煤机组能效 ↗</a>
+            <a href="https://github.com/lanxinova/gas-fuel-metering" target="_blank" rel="noopener noreferrer">燃气计量对账 ↗</a>
+            <a href="https://github.com/lanxinova/gas-turbine-performance" target="_blank" rel="noopener noreferrer">燃机联合循环 ↗</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 五大硬核工程案例 -->
+  <section id="cases" class="portfolio-section portfolio-wrap">
+    <div class="section-title">
+      <div>
+        <span class="section-number">03 / DEEP-DIVE ENGINEERING CASES</span>
+        <h2>五个经得起追问的代码案例<span class="punctuation">。</span></h2>
+      </div>
+      <p>每个案例均按“现场痛点 → 工程实现 → 自动化故障验证 → 诚实边界”展开，点击按钮即可核对固定版本源码。</p>
+    </div>
+
+    <article class="case-card">
+      <div class="case-heading">
+        <span class="case-no">01</span>
+        <div>
+          <p>TRANSACTIONAL OUTBOX &amp; ATOMIC RECEIPT</p>
+          <h3>跨服务重大缺陷联动：如何在丢回执与进程重启下不丢单、不重单？</h3>
+        </div>
+        <span class="case-tag">设备 → 安全</span>
+      </div>
+      <div class="github-sources" aria-label="案例01对应源码">
+        <strong>源码与证据</strong>
+        <a href="https://github.com/lanxinova/equipment-inspection/blob/2312540c6d4c85ac0b921100937476067f87a506/backend/app/models/safety_outbox.py" target="_blank" rel="noopener noreferrer">Outbox 模型源码 ↗</a>
+        <a href="https://github.com/lanxinova/plant-safety/blob/6f12503f00fdd485a55e737f17d08e8ff8b833f0/backend/app/api/integration.py" target="_blank" rel="noopener noreferrer">原子收据接收源码 ↗</a>
+        <a href="https://github.com/lanxinova/equipment-inspection/pull/15" target="_blank" rel="noopener noreferrer">设备端 PR #15 ↗</a>
+        <a href="https://github.com/lanxinova/plant-safety/pull/4" target="_blank" rel="noopener noreferrer">安全端 PR #4 ↗</a>
+      </div>
+      <div class="case-body">
+        <div class="case-copy">
+          <h4>问题</h4>
+          <p>点检发现重大缺陷需同步挂账安全隐患。若先提交本地库再调远程 HTTP，崩溃会漏报；若超时直接重发，在接收端已落盘但 ACK 丢失时会产生重复隐患单。</p>
+          <h4>实现</h4>
+          <p>发送端将缺陷变更与不可变 <code>safety_outbox</code> 消息置于同一数据库事务；接收端将唯一来源单号收据、载荷指纹与隐患单（三入口共享事务内日序号表）原子写入。相同内容重放返回原回执，同单号异内容返回 <strong>HTTP 409</strong>；发送端严格校验回执身份后才推进状态。</p>
+          <h4>验证</h4>
+          <p>启动两个独立进程与独立数据库，中间代理故意丢弃首次 HTTP 回执，重启发送进程并修改源业务行后触发重传，验证仍发送原冻结快照且安全端仅生成 1 条隐患。</p>
+          <div class="case-boundary">边界：保证至少一次投递与接收端幂等/冲突可见，不宣称跨异构数据库理论上的“恰好一次”。</div>
+        </div>
+        <div class="case-visual">
+          <div class="flow-title">RELIABLE DELIVERY</div>
+          <div class="flow-step"><b>01</b><span>缺陷入库 + Outbox 快照</span><small>发送端本地同事务</small></div>
+          <div class="flow-arrow">↓ 失败可重放原消息</div>
+          <div class="flow-step"><b>02</b><span>唯一收据 + 隐患单号</span><small>接收端原子防重 / 异内容 409</small></div>
+          <div class="flow-arrow">↓ 严格身份 ACK 校验</div>
+          <div class="flow-step"><b>03</b><span>确认完成或保留告警</span><small>双进程丢回执回归通过</small></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="case-card">
+      <div class="case-heading">
+        <span class="case-no">02</span>
+        <div>
+          <p>SAME-BASIS BLENDING &amp; STANDARD COAL COST</p>
+          <h3>配煤寻优前哨：为什么不能拿原煤吨价和不同基准的硫分直接算账？</h3>
+        </div>
+        <span class="case-tag">采购 + 化验 → 煤场</span>
+      </div>
+      <div class="github-sources" aria-label="案例02对应源码">
+        <strong>源码与证据</strong>
+        <a href="https://github.com/lanxinova/coal-yard-management/blob/117f862b68d85ecae97fc2040f93f25d3edc679a/backend/app/api/blend.py" target="_blank" rel="noopener noreferrer">单快照配煤接口 ↗</a>
+        <a href="https://github.com/lanxinova/coal-yard-management/blob/117f862b68d85ecae97fc2040f93f25d3edc679a/backend/app/services/blend_lab.py" target="_blank" rel="noopener noreferrer">入厂化验折算源码 ↗</a>
+        <a href="https://github.com/lanxinova/coal-yard-management/blob/117f862b68d85ecae97fc2040f93f25d3edc679a/backend/app/services/blend_cost.py" target="_blank" rel="noopener noreferrer">标煤比价与订单核验 ↗</a>
+        <a href="https://github.com/lanxinova/coal-yard-management/pull/8" target="_blank" rel="noopener noreferrer">煤场 PR #8 ↗</a>
+      </div>
+      <div class="case-body">
+        <div class="case-copy">
+          <h4>问题</h4>
+          <p>化验室硫分常报干基（<code>St,d</code>）而入炉关心收到基（<code>St,ar</code>）；低价低热值煤原煤吨价看似便宜，折算单位热量却往往更贵；两次分开查库存还会因并发出场导致两方案基数不一致。</p>
+          <h4>实现</h4>
+          <p>一次 SQL 快照读取两方案涉及的全部批次；从配置好的煤质实例校验唯一入厂化验，以同记录全水分折算 <code>St,ar = St,d × (1 - Mt/100)</code>；核验统一税费/交货口径或燃料采购系统未取消订单单价，用精确 <code>Decimal</code> 交叉乘积比选 <strong>7000 kcal/kg 标煤单价（元/tce）</strong> 与 <strong>元/GJ</strong>（对齐 <code>4.1868 kJ/kcal</code>）。</p>
+          <h4>验证</h4>
+          <p>煤场 64 项本地回归、前端构建及 GitHub Actions 三项检查（含真实 PostgreSQL 16 隔离库）通过：成功识别“原煤省 ¥280 但标煤单价反贵 ¥29.47/tce”并拦截伪造订单号与已取消订单。</p>
+          <div class="case-boundary">边界：只读辅助算例，不预留物理库存，不替代财务结算或锅炉燃烧/NOx 耦合模型。</div>
+        </div>
+        <div class="case-visual teal">
+          <div class="flow-title">STANDARD COAL EQUIVALENT</div>
+          <div class="formula"><span>4000 kcal/kg @ ¥520/t</span><strong>910.00</strong><small>元/tce</small></div>
+          <div class="formula-arrow">对比 5500 kcal/kg @ ¥660/t ↓</div>
+          <div class="formula"><span>折合 7000 大卡标煤</span><strong>840.00</strong><small>元/tce（更优）</small></div>
+          <p>用 Decimal 交叉乘积比较方案标煤成本，杜绝浮点中间舍入反转。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="case-card compact-case">
+      <div class="case-heading">
+        <span class="case-no">03</span>
+        <div>
+          <p>CONCURRENCY &amp; MILLI-TONNE CONSERVATION</p>
+          <h3>库存盘点与并发出入库：如何守住每一千分吨账实一致性？</h3>
+        </div>
+        <span class="case-tag">煤场 &amp; 备件库存</span>
+      </div>
+      <div class="github-sources" aria-label="案例03对应源码">
+        <strong>源码与证据</strong>
+        <a href="https://github.com/lanxinova/coal-yard-management/blob/117f862b68d85ecae97fc2040f93f25d3edc679a/backend/app/api/stocktake.py" target="_blank" rel="noopener noreferrer">煤场盘点并发源码 ↗</a>
+        <a href="https://github.com/lanxinova/coal-yard-management/blob/117f862b68d85ecae97fc2040f93f25d3edc679a/backend/app/schemas/quantity.py" target="_blank" rel="noopener noreferrer">有限数与千分吨校验 ↗</a>
+        <a href="https://github.com/lanxinova/coal-yard-management/pull/5" target="_blank" rel="noopener noreferrer">煤场 PR #5 ↗</a>
+        <a href="https://github.com/lanxinova/equipment-inspection/pull/14" target="_blank" rel="noopener noreferrer">设备库存 PR #14 ↗</a>
+      </div>
+      <div class="case-copy">
+        <p>出入库与盘点入口统一拒绝布尔值、<code>NaN/Infinity</code> 及超过三位小数的浮点输入，内部按千分吨整数分摊盘点差额并保持 FIFO 批次顺序。盘点单提交后若堆区发生任何出入库流水（即使先入后出回到相同总吨数），旧盘点单在审批时均被识别为过期并要求重新盘点（HTTP 409），配合数据库行级锁防止并发扣减透支。</p>
+        <div class="case-boundary">验证与边界：已在真实 PostgreSQL 16 服务容器下通过多线程并发出入库与盘点交错测试；账面 FIFO 扣减依据仅代表库内台账状态，不等同于皮带秤物理入炉计量。</div>
+      </div>
+    </article>
+
+    <article class="case-card compact-case">
+      <div class="case-heading">
+        <span class="case-no">04</span>
+        <div>
+          <p>VERSIONED STANDARDS &amp; CLAUSE SNAPSHOTS</p>
+          <h3>规程与标准升版后，如何保证历史点检单与水汽化验台账永不串版？</h3>
+        </div>
+        <span class="case-tag">化学监督 &amp; 设备点检</span>
+      </div>
+      <div class="github-sources" aria-label="案例04对应源码">
+        <strong>源码与证据</strong>
+        <a href="https://github.com/lanxinova/smart-power-plant/blob/bcb758471256669b5d808b11250a06c67ba6c6db/projects/chemistry-supervision/backend/main.py" target="_blank" rel="noopener noreferrer">化学监督后端源码 ↗</a>
+        <a href="https://github.com/lanxinova/equipment-inspection/blob/bf3084c75fdf45a6447fdf02ca0eb2dbb87dcbd7/backend/app/api/tasks.py" target="_blank" rel="noopener noreferrer">点检条款快照源码 ↗</a>
+        <a href="https://github.com/lanxinova/smart-power-plant/blob/a98ecfe182edfe59c4afbddd50d0f13926c51c20/projects/water-treatment-management/analysis.py" target="_blank" rel="noopener noreferrer">制水水量平衡源码 ↗</a>
+      </div>
+      <div class="case-copy">
+        <p>化学监督工作台按“介质 + 测点 + 指标 + 单位 + 工况 + 评价依据”匹配规则，严格按<strong>采样 UTC 日期</strong>选取当时生效的标准版本并冻结引用；异常闭环（立案→上报→复核→批准→归档）要求角色权限与 <code>revision</code> 乐观锁同时匹配，业务状态与审计日志同事务落盘。设备点检同样在生成任务时冻结规程文档版本、页码与条款原文快照，知识库离线或模板改版后旧任务仍可独立复核。</p>
+        <div class="case-boundary">验证与边界：化学监督通过独立 PostgreSQL 迁移与并发冲突 CI；公开用例全部采用虚构规程与合成水汽参数。</div>
+      </div>
+    </article>
+
+    <article class="case-card compact-case">
+      <div class="case-heading">
+        <span class="case-no">05</span>
+        <div>
+          <p>DATA LINEAGE &amp; HONEST AI DEGRADATION</p>
+          <h3>煤质时间血缘与能效寻优：如何避免模型“自欺欺人”？</h3>
+        </div>
+        <span class="case-tag">煤质 → 燃煤能效</span>
+      </div>
+      <div class="github-sources" aria-label="案例05对应源码">
+        <strong>源码与证据</strong>
+        <a href="https://github.com/lanxinova/coal-unit-efficiency/blob/a214bfddd79236f4bd9930899344c7b08e0b0db2/backend/app/services/coal_time_evidence.py" target="_blank" rel="noopener noreferrer">不可变时间依据源码 ↗</a>
+        <a href="https://github.com/lanxinova/coal-unit-efficiency/blob/a214bfddd79236f4bd9930899344c7b08e0b0db2/backend/app/algorithms/combustion_optimizer.py" target="_blank" rel="noopener noreferrer">留出评估与降级源码 ↗</a>
+        <a href="https://github.com/lanxinova/coal-quality-monitor/pull/7" target="_blank" rel="noopener noreferrer">双进程契约 PR #7 ↗</a>
+      </div>
+      <div class="case-copy">
+        <p>煤质导出强制携带来源实例身份与操作者时区声明依据（例如明确 UTC+08 记录来源），能效端以 SHA-256 与 UUID 幂等保存不可变测量快照。能效模型严格按时间顺序前 80% 训练、后 20% 留出验证并与均值基线比对；样本不足 24 条、MAE 超标或超出训练工况范围时自动退回确定性规则降级，绝不用大模型裸算物理煤耗。</p>
+        <div class="case-boundary">验证与边界：双仓库隔离进程 CI 持续验证导出到预览契约；预测评估通过不等于调参因果节煤收益。</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 04 验证证据与通关入口 -->
+  <section id="evidence" class="portfolio-section portfolio-wrap">
+    <div class="section-title">
+      <div>
+        <span class="section-number">04 / EVIDENCE &amp; VERIFICATION</span>
+        <h2>可复核的工程证据链<span class="punctuation">。</span></h2>
+      </div>
+      <p>所有已合并能力均配有固定提交 SHA、自动化检查索引与清晰的能力边界说明。</p>
+    </div>
+    <div class="evidence-grid">
+      <article>
+        <span class="evidence-number">01</span>
+        <h3>核心源码逐行通关拆解</h3>
+        <p>汇总跨服务 Outbox 收据、盘点并发锁、标煤比价精确计算与化学规则版本冻结的代码级拆解与追问应答。</p>
+        <a href="https://github.com/lanxinova/smart-power-plant/blob/main/progress/docs/INTERVIEW-CODE-WALKTHROUGH-20261201.md" target="_blank" rel="noopener noreferrer">阅读源码拆解指南 ↗</a>
+      </article>
+      <article>
+        <span class="evidence-number">02</span>
+        <h3>发布索引与 CI 核验工具</h3>
+        <p>主仓内置无第三方依赖的 <code>progress_tools</code>，自动校验本地链接结构与各业务仓固定提交的 GitHub Actions 状态。</p>
+        <a href="https://github.com/lanxinova/smart-power-plant/blob/main/progress/RELEASES.json" target="_blank" rel="noopener noreferrer">查看 RELEASES.json ↗</a>
+      </article>
+      <article>
+        <span class="evidence-number">03</span>
+        <h3>演进路线与待建边界</h3>
+        <p>下一步聚焦燃烧—排放多约束寻优、设备周期检定提醒、制水持久化台账与故障预测校准。</p>
+        <a href="https://github.com/lanxinova/smart-power-plant/blob/main/progress/ROADMAP.md" target="_blank" rel="noopener noreferrer">查看能力演进路线 ↗</a>
+      </article>
+    </div>
+    <div class="final-note">
+      <span>诚实工程声明</span>
+      <p>本作品集为面向电力信息化、数智化与后端架构岗位的个人软件原型，全部采用虚构场景与模拟数据。未接入生产控制网（DCS/SIS），不替代现场“两票三制”与正式审批规程，也不将模拟试算宣称为实测节煤经济收益。</p>
+    </div>
+  </section>
 </main>
-<footer class="portfolio-footer"><div class="portfolio-wrap"><span>SMART POWER PLANT / PROJECT PORTFOLIO</span><a href="./">← 返回首页</a></div></footer>
-</body></html>
+<footer class="portfolio-footer">
+  <div class="portfolio-wrap">
+    <span>SMART POWER PLANT · 12-MODULE ENGINEERING PORTFOLIO</span>
+    <a href="./">← 返回个人主页</a>
+  </div>
+</footer>
+</body>
+</html>
