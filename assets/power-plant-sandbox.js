@@ -254,8 +254,11 @@
 
     const rawDiff = planBRawPrice - highPrice;
     const stdDiff = planBStdPrice - planAStdPrice;
+    // 6% 基准氧净烟气 SO2 折算：k_S = 0.85, V_gy = 5.5 Nm3/kg, FGD = 98.8%, 限值 35 mg/Nm3
+    const planASo2 = (200 * 0.9 * 0.85 * (100 - 98.8)) / 5.5;
+    const planBSo2 = (200 * planBSulfurAr * 0.85 * (100 - 98.8)) / 5.5;
     const illusion = rawDiff < -0.005 && stdDiff > 0.005;
-    const feasible = planBKcal >= 4500 && planBSulfurAr <= 1.25 && planBStdPrice <= 860;
+    const feasible = planBKcal >= 4500 && planBSulfurAr <= 1.25 && planBStdPrice <= 860 && planBSo2 <= 35.0;
 
     document.getElementById('sb-blend-ratio-val').textContent = `${lowPct}%（低卡煤 ${lowTonnes}t + 高卡煤 ${highTonnes}t）`;
     document.getElementById('sb-low-price-val').textContent = `¥${lowPrice}/t`;
@@ -265,19 +268,19 @@
         <div class="sb-metric-box">
           <span>方案 A（100t 纯高卡基准 · 5500 kcal/kg）</span>
           <strong>¥${planAStdPrice.toFixed(2)} <small>/ tce（标煤）</small></strong>
-          <small>原煤吨价 ¥660.00/t · 收到基硫 0.90% · 可行</small>
+          <small>原煤 ¥660.00/t · 收到基硫 0.90% · 净烟气 SO₂ ${planASo2.toFixed(2)} mg/Nm³</small>
         </div>
         <div class="sb-metric-box">
           <span>方案 B（掺烧 ${lowPct}% 低卡煤 · ${planBKcal.toFixed(0)} kcal/kg）</span>
           <strong class="${stdDiff > 0 ? 'sb-inline-status is-warn' : 'sb-inline-status is-ok'}">
             ¥${planBStdPrice.toFixed(2)} <small>/ tce（${stdDiff >= 0 ? '+' : ''}${stdDiff.toFixed(2)}）</small>
           </strong>
-          <small>原煤均价 ¥${planBRawPrice.toFixed(2)}/t（${rawDiff >= 0 ? '+' : ''}${rawDiff.toFixed(2)}）· St,ar ${planBSulfurAr.toFixed(2)}% · ¥${planBGjPrice.toFixed(2)}/GJ</small>
+          <small>原煤 ¥${planBRawPrice.toFixed(2)}/t（${rawDiff >= 0 ? '+' : ''}${rawDiff.toFixed(2)}）· 净烟气 SO₂ ${planBSo2.toFixed(2)} / 35 mg/Nm³</small>
         </div>
         <div class="sb-metric-box">
-          <span>同口径综合判定（上限 860 元/tce, ≥4500 kcal）</span>
+          <span>四维综合判定（≤860元/tce, ≥4500kcal, SO₂≤35）</span>
           <strong class="sb-inline-status ${feasible ? 'is-ok' : 'is-warn'}">${feasible ? '满足全部约束' : '触发约束拦截'}</strong>
-          <small>${illusion ? '⚠️ 出现“原煤吨价假象”：吨煤看似省钱，实则每吨标煤更贵！' : (lowPct === 0 ? '当前与方案 A 相同，拖动滑块观察掺烧变化' : '按 7000 kcal/kg 标煤与 4.1868 kJ/kcal 同口径折算')}</small>
+          <small>${illusion ? '⚠️ 原煤吨价假象：吨煤看似省钱，实则标煤更贵' + (planBSo2 > 35 ? '且净烟气 SO₂ 超标！' : '！') : (planBSo2 > 35 ? '⚠️ 预计 6% 基准氧净烟气 SO₂ 超 35 mg/Nm³ 超低排放限值！' : '按 7000 kcal/kg 标煤与 6% 基准氧 FGD 物料衡算同步校核')}</small>
         </div>
       </div>
     `;

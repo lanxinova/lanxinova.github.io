@@ -7,9 +7,9 @@
   <meta name="description" content="数智化电厂技术作品集：12 个业务模块、跨服务最终一致性、并发盘点保护、同口径标煤比价、版本化规则冻结与自动化契约验证。">
   <title>数智化电厂 · 技术作品集与交互演练台</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="./assets/style.css?v=20261201-1">
-  <link rel="stylesheet" href="./assets/power-plant.css?v=20261201-1">
-  <script src="./assets/power-plant-sandbox.js?v=20261201-1" defer></script>
+  <link rel="stylesheet" href="./assets/style.css?v=20261201-2">
+  <link rel="stylesheet" href="./assets/power-plant.css?v=20261201-2">
+  <script src="./assets/power-plant-sandbox.js?v=20261201-2" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">跳转到内容</a>
@@ -18,6 +18,7 @@
     <a href="./" class="portfolio-brand"><span>✳</span> 返回首页</a>
     <nav aria-label="项目导航">
       <a href="#sandbox">交互演练台</a>
+      <a href="#screenshots">系统实拍</a>
       <a href="#architecture">12 模块架构</a>
       <a href="#cases">硬核工程案例</a>
       <a href="#evidence">验证与源码</a>
@@ -146,10 +147,10 @@
         </div>
         <div id="sb-blend-view" aria-live="polite"></div>
         <div class="sb-source-bar">
-          <span>对应真实源码与三仓契约测试：</span>
-          <a href="https://github.com/lanxinova/coal-yard-management/blob/117f862b68d85ecae97fc2040f93f25d3edc679a/backend/app/services/blend_cost.py" target="_blank" rel="noopener noreferrer">标煤单价与订单核验源码 ↗</a>
-          <a href="https://github.com/lanxinova/coal-yard-management/blob/117f862b68d85ecae97fc2040f93f25d3edc679a/backend/app/api/blend.py" target="_blank" rel="noopener noreferrer">单次快照配煤接口 ↗</a>
-          <a href="https://github.com/lanxinova/coal-yard-management/pull/8" target="_blank" rel="noopener noreferrer">煤场 PR #8 ↗</a>
+          <span>对应真实源码与四系统契约测试：</span>
+          <a href="https://github.com/lanxinova/coal-yard-management/blob/d441abbd3723c329c0d15741f70ccfb00ec7f0d4/backend/app/services/blend_cost.py" target="_blank" rel="noopener noreferrer">标煤单价与订单核验源码 ↗</a>
+          <a href="https://github.com/lanxinova/coal-yard-management/blob/d441abbd3723c329c0d15741f70ccfb00ec7f0d4/backend/app/services/blend_emission.py" target="_blank" rel="noopener noreferrer">净烟气 SO₂ 排放校核源码 ↗</a>
+          <a href="https://github.com/lanxinova/coal-yard-management/pull/9" target="_blank" rel="noopener noreferrer">煤场 PR #9 ↗</a>
         </div>
       </div>
 
@@ -171,6 +172,33 @@
           <a href="https://github.com/lanxinova/smart-power-plant/blob/main/progress/logs/2026-11-30-PP-122-chemistry.md" target="_blank" rel="noopener noreferrer">PP-122 验收证据 ↗</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 系统真实运行界面实拍 -->
+  <section id="screenshots" class="portfolio-section portfolio-wrap">
+    <div class="section-title">
+      <div>
+        <span class="section-number">LIVE UI GALLERY</span>
+        <h2>真实前后端运行实拍<span class="punctuation">。</span></h2>
+      </div>
+      <p>以下画面直接截自本地拉起的 FastAPI + React + ECharts 实际前后端服务（coal-yard-management@d441abbd，模拟数据集）。</p>
+    </div>
+    <div class="shot-grid">
+      <figure class="shot-card">
+        <img src="./assets/screenshots/yard-dashboard.png" alt="煤场库存管理系统总览仪表盘实拍：显示 5 个启用堆区、库龄红牌、24h 高温测点与 ECharts 容量及煤种图表" loading="lazy">
+        <figcaption>
+          <strong>煤场库存监控总览（React 18 + Ant Design 5 + ECharts）</strong>
+          <span>实时汇总启用堆区、总库存、超 30 天红牌库龄批次、24h 自燃高温测点与待审盘点单。</span>
+        </figcaption>
+      </figure>
+      <figure class="shot-card">
+        <img src="./assets/screenshots/blend-compare-4d.png" alt="同快照四维配煤与标煤比价试算页实拍：方案 A 净烟气 SO2 36.35 mg/Nm3 超标拦截，方案 B 34.68 mg/Nm3 达标且标煤单价 773.26 元/tce 更优" loading="lazy">
+        <figcaption>
+          <strong>四维配煤与标煤单价/净烟气 SO₂ 联合试算页（/blend-compare）</strong>
+          <span>方案 A 净烟气 SO₂ 达 36.35 mg/Nm³ 超出 35 超低排放限值被拦截；方案 B 掺烧压降至 34.68 mg/Nm³ 且标煤单价降至 ¥773.26/tce。</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -313,20 +341,20 @@
       </div>
       <div class="github-sources" aria-label="案例02对应源码">
         <strong>源码与证据</strong>
-        <a href="https://github.com/lanxinova/coal-yard-management/blob/117f862b68d85ecae97fc2040f93f25d3edc679a/backend/app/api/blend.py" target="_blank" rel="noopener noreferrer">单快照配煤接口 ↗</a>
-        <a href="https://github.com/lanxinova/coal-yard-management/blob/117f862b68d85ecae97fc2040f93f25d3edc679a/backend/app/services/blend_lab.py" target="_blank" rel="noopener noreferrer">入厂化验折算源码 ↗</a>
-        <a href="https://github.com/lanxinova/coal-yard-management/blob/117f862b68d85ecae97fc2040f93f25d3edc679a/backend/app/services/blend_cost.py" target="_blank" rel="noopener noreferrer">标煤比价与订单核验 ↗</a>
-        <a href="https://github.com/lanxinova/coal-yard-management/pull/8" target="_blank" rel="noopener noreferrer">煤场 PR #8 ↗</a>
+        <a href="https://github.com/lanxinova/coal-yard-management/blob/d441abbd3723c329c0d15741f70ccfb00ec7f0d4/backend/app/api/blend.py" target="_blank" rel="noopener noreferrer">单快照四维配煤接口 ↗</a>
+        <a href="https://github.com/lanxinova/coal-yard-management/blob/d441abbd3723c329c0d15741f70ccfb00ec7f0d4/backend/app/services/blend_lab.py" target="_blank" rel="noopener noreferrer">入厂化验折算源码 ↗</a>
+        <a href="https://github.com/lanxinova/coal-yard-management/blob/d441abbd3723c329c0d15741f70ccfb00ec7f0d4/backend/app/services/blend_cost.py" target="_blank" rel="noopener noreferrer">标煤比价与订单核验 ↗</a>
+        <a href="https://github.com/lanxinova/coal-yard-management/blob/d441abbd3723c329c0d15741f70ccfb00ec7f0d4/backend/app/services/blend_emission.py" target="_blank" rel="noopener noreferrer">6%基准氧 SO₂ 校核 ↗</a>
       </div>
       <div class="case-body">
         <div class="case-copy">
           <h4>问题</h4>
-          <p>化验室硫分常报干基（<code>St,d</code>）而入炉关心收到基（<code>St,ar</code>）；低价低热值煤原煤吨价看似便宜，折算单位热量却往往更贵；两次分开查库存还会因并发出场导致两方案基数不一致。</p>
+          <p>化验室硫分常报干基（<code>St,d</code>）而入炉关心收到基（<code>St,ar</code>）；低价低卡煤原煤吨价看似便宜，折算标煤往往更贵；且煤场粗放硫上限合格不代表脱硫出口能守住 <code>35 mg/Nm³</code> 超低排放红线。</p>
           <h4>实现</h4>
-          <p>一次 SQL 快照读取两方案涉及的全部批次；从配置好的煤质实例校验唯一入厂化验，以同记录全水分折算 <code>St,ar = St,d × (1 - Mt/100)</code>；核验统一税费/交货口径或燃料采购系统未取消订单单价，用精确 <code>Decimal</code> 交叉乘积比选 <strong>7000 kcal/kg 标煤单价（元/tce）</strong> 与 <strong>元/GJ</strong>（对齐 <code>4.1868 kJ/kcal</code>）。</p>
+          <p>一次 SQL 快照读取两方案批次；校验入厂化验折算收到基硫分，核验采购订单单价与环保系统 <code>6%</code> 基准氧现行排放标准（自动拒绝 <code>15%</code> 燃机基准氧），用精确 <code>Decimal</code> 同步校核<strong>库存、热值、7000 大卡标煤单价与净烟气 SO₂ 浓度</strong>。</p>
           <h4>验证</h4>
-          <p>煤场 64 项本地回归、前端构建及 GitHub Actions 三项检查（含真实 PostgreSQL 16 隔离库）通过：成功识别“原煤省 ¥280 但标煤单价反贵 ¥29.47/tce”并拦截伪造订单号与已取消订单。</p>
-          <div class="case-boundary">边界：只读辅助算例，不预留物理库存，不替代财务结算或锅炉燃烧/NOx 耦合模型。</div>
+          <p>煤场后端回归、前端构建与真实 PostgreSQL 16 隔离库 CI 全绿通过，前端试算页经浏览器实测截图存证。</p>
+          <div class="case-boundary">边界：只读辅助算例，不预留物理库存，不替代财务结算或锅炉燃烧/NOx 动态耦合模型。</div>
         </div>
         <div class="case-visual teal">
           <div class="flow-title">STANDARD COAL EQUIVALENT</div>
@@ -372,11 +400,12 @@
       <div class="github-sources" aria-label="案例04对应源码">
         <strong>源码与证据</strong>
         <a href="https://github.com/lanxinova/smart-power-plant/blob/bcb758471256669b5d808b11250a06c67ba6c6db/projects/chemistry-supervision/backend/main.py" target="_blank" rel="noopener noreferrer">化学监督后端源码 ↗</a>
-        <a href="https://github.com/lanxinova/equipment-inspection/blob/bf3084c75fdf45a6447fdf02ca0eb2dbb87dcbd7/backend/app/api/tasks.py" target="_blank" rel="noopener noreferrer">点检条款快照源码 ↗</a>
+        <a href="https://github.com/lanxinova/equipment-inspection/blob/cacc7515e00bf64b2572bee44aa2ce7fb5421866/backend/app/api/tasks.py" target="_blank" rel="noopener noreferrer">点检条款快照源码 ↗</a>
+        <a href="https://github.com/lanxinova/equipment-inspection/blob/cacc7515e00bf64b2572bee44aa2ce7fb5421866/backend/app/services/calibration.py" target="_blank" rel="noopener noreferrer">检定提醒并发去重源码 ↗</a>
         <a href="https://github.com/lanxinova/smart-power-plant/blob/a98ecfe182edfe59c4afbddd50d0f13926c51c20/projects/water-treatment-management/analysis.py" target="_blank" rel="noopener noreferrer">制水水量平衡源码 ↗</a>
       </div>
       <div class="case-copy">
-        <p>化学监督工作台按“介质 + 测点 + 指标 + 单位 + 工况 + 评价依据”匹配规则，严格按<strong>采样 UTC 日期</strong>选取当时生效的标准版本并冻结引用；异常闭环（立案→上报→复核→批准→归档）要求角色权限与 <code>revision</code> 乐观锁同时匹配，业务状态与审计日志同事务落盘。设备点检同样在生成任务时冻结规程文档版本、页码与条款原文快照，知识库离线或模板改版后旧任务仍可独立复核。</p>
+        <p>化学监督工作台按六维组合键匹配规则，严格按<strong>采样 UTC 日期</strong>选取当时生效的标准版本并冻结引用；异常闭环校验角色权限与 <code>revision</code> 乐观锁并同事务写审计。设备点检不仅在生成任务时冻结规程条款快照，还为计量仪表与关键辅机提供<strong>行锁保护下的周期维护/检定临期（DUE_SOON）与超期（OVERDUE）幂等去重提醒及复检续期闭环</strong>。</p>
         <div class="case-boundary">验证与边界：化学监督通过独立 PostgreSQL 迁移与并发冲突 CI；公开用例全部采用虚构规程与合成水汽参数。</div>
       </div>
     </article>
