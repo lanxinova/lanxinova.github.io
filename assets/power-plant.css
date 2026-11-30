@@ -3,3 +3,40 @@
 .repo-directory{margin-top:38px;padding:28px;border:1px solid var(--p-border);border-radius:12px;background:#0b1924;display:grid;grid-template-columns:1fr 2fr;gap:30px}.repo-directory h3{font-size:20px;margin:10px 0}.repo-directory>div>p{font-size:12px;color:var(--p-muted);line-height:1.8}.repo-groups{display:grid;gap:18px}.repo-groups>div{display:grid;grid-template-columns:100px 1fr;gap:12px}.repo-groups span{font-size:11px;color:var(--p-muted)}.repo-groups p{display:flex;flex-wrap:wrap;gap:10px 16px}.repo-groups a{font-size:12px;color:var(--p-accent)}.repo-groups a:hover{text-decoration:underline}@media(max-width:600px){.repo-directory{grid-template-columns:1fr;padding:22px}.repo-groups>div{grid-template-columns:1fr;gap:8px}}
 
 .github-sources{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:18px 32px;background:#122b31;border-bottom:1px solid var(--p-border)}.github-sources strong{color:#e5fff6;font-size:12px;margin-right:4px}.github-sources a{display:inline-flex;align-items:center;min-height:38px;padding:8px 13px;color:#b5ffe0;border:1px solid #83daba55;background:#0d2229;border-radius:7px;font-size:12px;font-weight:700}.github-sources a:hover,.github-sources a:focus-visible{background:#1e4c45;color:white;border-color:#a5efd2;text-decoration:underline}.repo-groups a{display:inline-block;padding:6px 8px;border:1px solid #83daba44;border-radius:5px;background:#102830;font-weight:700}.repo-directory{scroll-margin-top:24px}@media(max-width:500px){.github-sources{padding:16px 20px}.github-sources strong{width:100%}}
+
+/* Interactive Engineering Sandbox */
+.sandbox-shell{border:1px solid rgba(159,242,212,.28);border-radius:16px;background:linear-gradient(180deg,#0d202d 0%,#091620 100%);overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.sandbox-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:16px 22px;background:#0b1a25;border-bottom:1px solid var(--p-border)}
+.sandbox-tab{appearance:none;border:1px solid var(--p-border);background:#102533;color:#b9d0d6;padding:9px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;transition:.18s}
+.sandbox-tab:hover{border-color:#9ff2d488;color:#fff}
+.sandbox-tab.is-active{background:#18453f;border-color:var(--p-accent);color:var(--p-accent)}
+.sandbox-panel{padding:26px 28px}
+.sandbox-desc{font-size:13px;line-height:1.85;color:#bfd3d7;margin-bottom:18px}
+.sandbox-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.sb-btn{appearance:none;border:1px solid #8adbc055;background:#112c35;color:#e3fbf2;padding:9px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;transition:.16s}
+.sb-btn:hover,.sb-btn.is-active{background:#1c4d45;border-color:var(--p-accent);color:#fff}
+.sb-btn.sb-btn-muted{border-color:var(--p-border);background:#0e1d28;color:var(--p-muted)}
+.sb-btn.sb-btn-danger{border-color:#f2a39f55;background:#2b1920;color:#ffd4d1}
+.sb-arch-row{display:grid;grid-template-columns:1fr .9fr 1fr;gap:14px;align-items:center}
+.sb-node,.sb-metric-box,.sb-chem-card{background:#0d1f2b;border:1px solid var(--p-border);border-radius:10px;padding:16px 18px;display:grid;gap:6px}
+.sb-node-label,.sb-metric-box>span{font-size:11px;color:#8cbab0;letter-spacing:.04em}
+.sb-node strong,.sb-metric-box>strong{font-size:15px;color:#eefaf8;line-height:1.45}
+.sb-metric-box>strong{font-size:21px;color:var(--p-accent)}
+.sb-node small,.sb-metric-box>small{font-size:11px;color:var(--p-muted);line-height:1.6}
+.sb-arrow-col{text-align:center;display:grid;gap:6px;justify-items:center}
+.sb-wire{font-size:11px;color:#8dbbb2;font-family:monospace}
+.sb-badge{display:inline-block;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700}
+.sb-badge.is-ok{background:#143d35;color:var(--p-accent);border:1px solid #8ce8c855}
+.sb-badge.is-warn{background:#3a2226;color:#ffc4be;border:1px solid #f59b9355}
+.sb-inline-status.is-ok{color:var(--p-accent)!important}
+.sb-inline-status.is-warn{color:#ffb8b0!important}
+.sb-metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sb-log{margin-top:16px;padding:14px 16px;border-radius:8px;background:#08131b;border:1px solid var(--p-border);font-size:12px;line-height:1.8;color:#b8ced3;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.sb-sliders{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:18px;padding:14px 18px;border-radius:10px;background:#0b1a24;border:1px solid var(--p-border)}
+.sb-sliders label{display:grid;gap:8px;font-size:12px;color:#c7dce0}
+.sb-sliders input[type=range]{width:100%;accent-color:#9ff2d4}
+.sb-source-bar{margin-top:16px;padding-top:14px;border-top:1px solid var(--p-border);display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:12px;color:var(--p-muted)}
+.sb-source-bar a{color:var(--p-accent);font-weight:700}
+.sb-chem-title{font-size:14px;font-weight:700;color:#eefaf8}
+.sb-chem-rule{font-size:13px;color:#bfd3d7;line-height:1.8}
+@media(max-width:850px){.sb-arch-row,.sb-metrics-grid,.sb-sliders{grid-template-columns:1fr}.sandbox-panel{padding:20px 18px}}
